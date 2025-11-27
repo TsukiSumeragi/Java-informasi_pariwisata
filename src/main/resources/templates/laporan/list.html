@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Laporan Penjualan</h1>
+</header>
+<main>
+    <div class="resume-box">
+        <h2>Resume Penjualan</h2>
+        <ul>
+            <li>Jumlah Transaksi: <span th:text="${totalTransaksi}">0</span></li>
+            <li>Total Pendapatan: <span th:text="${totalPendapatan}">0</span></li>
+            <li>Rata-rata Pendapatan per Transaksi: <span th:text="${rataRataPendapatan}">0</span></li>
+        </ul>
+    </div>
+    <!--<div class="penjualan-container">
+        <h2>Detail Penjualan</h2>
+        <div class="penjualan-grid">
+            <div class="penjualan-item" th:each="penjualan : ${penjualan}">
+                <h3 th:text="'Transaksi #' + ${penjualan.id}"></h3>
+                <p><strong>Tanggal:</strong> <span th:text="${penjualan.tanggal}"></span></p>
+                <p><strong>Pelanggan:</strong> <span th:text="${penjualan.pelanggan}"></span></p>
+                <p><strong>Total:</strong> Rp <span th:text="${penjualan.total}"></span></p>
+                <a th:href="@{'/penjualan/detail/' + ${penjualan.id}}" class="btn btn-info">Detail</a>
+            </div>
+        </div>
+    </div>
+	-->
+</main>
+<br><br>
+<p align="center">
+	<a href="/" class="btn btn-primary">Home</a>
+</p>
+<br>
+<footer>
+    <p>&copy; 2025 Aplikasi Penjualan - Dibuat dengan Spring Boot</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Penjualan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Daftar Penjualan</h1>
+</header>
+<main>
+    <br />
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tanggal</th>
+                <th>Pelanggan</th>
+                <th>Total</th> <!-- Kolom Total -->
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="penjualan : ${penjualan}">
+                <td th:text="${penjualan.id}"></td>
+                <td th:text="${penjualan.tanggal}"></td>
+                <td th:text="${penjualan.pelanggan}"></td>
+                <td th:text="${penjualan.total}"></td> <!-- Data Total -->
+                <td>
+                    <a th:href="@{'/penjualan/detail/' + ${penjualan.id}}" class="btn btn-info">Detail</a>
+                    <a th:href="@{'/penjualan/delete/' + ${penjualan.id}}" class="btn btn-danger"
+                       onclick="return confirm('Apakah Anda yakin ingin menghapus penjualan ini?')">Hapus</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+	<br />
+	<p align="center">
+		<a href="/" class="btn btn-primary">Home</a>
+		<button onclick="history.back()" class="btn btn-primary">Kembali</button>
+		<a href="/penjualan/form" class="btn btn-primary">Tambah Penjualan</a>
+	</p>
+</main>
+<footer>
+    <p>&copy; 2025 Aplikasi Penjualan - Dibuat dengan Spring Boot</p>
+</footer>
+</body>
+</html>

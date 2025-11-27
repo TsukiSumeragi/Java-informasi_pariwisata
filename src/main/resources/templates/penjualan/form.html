@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Penjualan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Form Penjualan</h1>
+</header>
+<main>
+    <form action="/penjualan/save" method="post" class="form-container" th:object="${penjualan}">
+		<table class="table-form">
+			<tr>
+				<td><label for="pelanggan">Nama Pelanggan</label></td>
+				<td>:</td>
+				<td><input type="text" id="pelanggan" name="pelanggan" th:field="*{pelanggan}" placeholder="Masukkan nama pelanggan" required></td>
+			</tr>
+			<tr>
+				<td><label for="tanggal">Tanggal</label></td>
+				<td>:</td>
+				<td><input type="date" id="tanggal" name="tanggal" th:field="*{tanggal}" required></td>
+			</tr>
+			<tr>
+				<td><label for="barangId">Pilih Barang</label></td>
+				<td>:</td>
+				<td>	<select id="barangId" name="barangId" multiple>
+				       <option th:each="barang : ${barangList}" th:value="${barang.kode}" th:text="${barang.nama}"></option>
+				    </select></td>
+			</tr>
+			<tr>
+				<td><label for="jumlah">Jumlah</label></td>
+				<td>:</td>
+				<td><input type="number" id="jumlah" name="jumlah" min="1" placeholder="Masukkan jumlah barang" required></td>
+			</tr>
+		</table>
+        <p align="center">
+			<a href="/" class="btn btn-primary">Home</a>
+			<button onclick="history.back()" class="btn btn-primary">Kembali</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+			<button type="reset" class="btn btn-primary">Reset</button>
+        </p>
+    </form>
+</main>
+</body>
+</html>

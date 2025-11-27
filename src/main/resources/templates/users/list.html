@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pengguna</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Daftar Pengguna</h1>
+</header>
+<main>
+	<br/>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.userId}"></td>
+                <td th:text="${user.username}"></td>
+                <td th:text="${user.email}"></td>
+                <td>
+                    <a th:href="@{'/users/edit/' + ${user.userId}}" class="btn btn-warning">Edit</a>
+                    <a th:href="@{'/users/delete/' + ${user.userId}}" class="btn btn-danger"
+                       onclick="return confirm('Apakah Anda yakin ingin menghapus pengguna ini?')">Hapus</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+	<br />
+	<p align="center">
+		<a href="/" class="btn btn-primary">Home</a>
+		<button onclick="history.back()" class="btn btn-primary">Kembali</button>
+		<a href="/users/form" class="btn btn-primary">Tambah Pengguna</a>
+	</p>
+</main>
+<footer>
+    <p>&copy; 2025 Aplikasi Penjualan - Dibuat dengan Spring Boot</p>
+</footer>
+</body>
+</html>

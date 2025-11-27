@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Barang</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Daftar Barang</h1>
+</header>
+<main>
+    <br />
+    <table>
+        <thead>
+            <tr>
+                <th>Kode</th>
+                <th>Nama</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="barang : ${barangList}">
+                <td th:text="${barang.kode}"></td>
+                <td th:text="${barang.nama}"></td>
+                <td th:text="${barang.harga}"></td>
+                <td th:text="${barang.stok}"></td>
+                <td>
+                    <a th:href="@{'/barang/form?kode=' + ${barang.kode}}" class="btn btn-warning">Edit</a>
+                    <a th:href="@{'/barang/delete/' + ${barang.kode}}" class="btn btn-danger"
+                       onclick="return confirm('Apakah Anda yakin ingin menghapus barang ini?')">Hapus</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+	<br />
+	<p align="center">
+		<a href="/" class="btn btn-primary">Home</a>
+		<button onclick="history.back()" class="btn btn-primary">Kembali</button>
+		<a href="/barang/form" class="btn btn-primary">Tambah Barang</a>
+	</p>
+</main>
+<footer>
+    <p>&copy; 2025 Aplikasi Penjualan - Dibuat dengan Spring Boot</p>
+</footer>
+</body>
+</html>

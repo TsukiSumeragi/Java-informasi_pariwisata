@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Barang</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Form Barang</h1>
+</header>
+<main>
+    <form action="/barang/save" method="post" th:object="${barang}">
+		<table class="table-form">
+			<tr>
+				<td><label for="kode">Kode Barang</label></td>
+				<td>:</td>
+				<td><input type="text" id="kode" name="kode" th:field="*{kode}" required></td>
+			</tr>
+
+			<tr>
+				<td><label for="nama">Nama Barang</label></td>
+				<td>:</td>
+				<td><input type="text" id="nama" name="nama" th:field="*{nama}" required></td>
+			</tr> 
+			<tr>
+				<td><label for="harga">Harga</label></td>
+				<td>:</td>
+				<td><input type="number" id="harga" name="harga" th:field="*{harga}" required></td>
+			</tr>
+			<tr>
+				<td><label for="stok">Stok</label></td>
+				<td>:</td>
+				<td><input type="number" id="stok" name="stok" th:field="*{stok}" required></td>
+			</tr>
+		</table>
+		<p align="center">
+			<a href="/" class="btn btn-primary">Home</a>
+			<button onclick="history.back()" class="btn btn-primary">Kembali</button>
+        		<button type="submit" class="btn btn-primary">Simpan</button>
+			<button type="reset" class="btn btn-primary">Reset</button>
+		</p>
+    </form>
+</main>
+</body>
+</html>

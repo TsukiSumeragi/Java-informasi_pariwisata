@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Penjualan</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Detail Penjualan</h1>
+</header>
+<main>
+    <div class="penjualan-header">
+        <p><strong>ID Penjualan:</strong> <span th:text="${penjualan.id}"></span></p>
+        <p><strong>Tanggal:</strong> <span th:text="${penjualan.tanggal}"></span></p>
+        <p><strong>Pelanggan:</strong> <span th:text="${penjualan.pelanggan}"></span></p>
+        <p><strong>Total:</strong> Rp <span th:text="${penjualan.total}"></span></p>
+    </div>
+
+    <div class="penjualan-details">
+        <h2>Detail Barang</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Barang</th>
+                    <th>Jumlah</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="detail : ${details}">
+                    <td th:text="${detail.barang.nama}"></td>
+                    <td th:text="${detail.jumlah}"></td>
+                    <td th:text="${detail.subtotal}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<br>
+<p align="center">
+	<a href="/" class="btn btn-primary">Home</a>
+	<button onclick="history.back()" class="btn btn-primary">Kembali</button>
+</p>
+<br>
+<footer>
+    <p>&copy; 2025 Aplikasi Penjualan - Dibuat dengan Spring Boot</p>
+</footer>
+</body>
+</html>
